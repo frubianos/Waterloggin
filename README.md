@@ -45,6 +45,11 @@ Waterloggin ha sido desarrollado con un enfoque flexible y reproducible, orienta
 
 El proyecto cuenta con funcionalidades de procesamiento espacial, análisis temporal y generación de mapas y dashboards interactivos. Se encuentra abierto a mejoras, validaciones metodológicas y contribuciones de la comunidad.
 
+Consulta el Dashboard inicial.
+
+https://frubianos.github.io/Waterloggin/dashboard_priorizacion_V1.html
+
+
 ## 👨‍💻 Autor
 
 **Fabio Rubiano Sánchez**
