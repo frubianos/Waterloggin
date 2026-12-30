@@ -1,73 +1,71 @@
-# Waterloggin
-Water logging assesment, hazard maps, risk maps.
-# 🌧️ Waterloggin
+# Waterlogging H3 — versión V9 modular
 
-### Urban Waterlogging Spatial Assessment and Visualisation Tool
+## ¿Qué cambia?
 
-**Python | GIS | H3 | Spatial Analysis | Climate Monitoring | Open Source**
+Esta carpeta es una **refactorización estructural** de `F.Waterlogging20261222_V9.py`.
+Conserva las funciones, comentarios internos, ocho ponderaciones de `FCLAS2`,
+los índices, las resoluciones H3 y los productos cartográficos; separa
+las responsabilidades en archivos más fáciles de revisar.
 
-## 📌 Descripción / Overview
+## Archivos
 
-**Waterloggin** es una herramienta de código abierto desarrollada en Python para el análisis espacial y temporal de eventos de encharcamiento urbano (*urban waterlogging*).
+| Archivo | Responsabilidad |
+|---|---|
+| `main.py` | Coordina la ejecución completa. |
+| `configuracion.py` | Rutas, campos, pesos, resoluciones y versión. |
+| `procesamiento.py` | Lee y depura los puntos originales. |
+| `indices_h3.py` | Agrega por hexágono y calcula PRIORIDAD, PRIORIDAD_LOG, PRIORIDAD_NORM e IIVM. |
+| `mapa_prioridad.py` | Exporta ambos GeoPackage y dibuja mapas totales/trimestrales. |
+| `estaciones.py` | Lee anomalías de precipitación desde CSV. |
+| `dashboard.py` | Gráficos Plotly y dashboard HTML. |
+| `visor_iivm.py` | Valida cuatro capas IIVM y crea visor HTML. |
+| `plantillas/visor_iivm.html` | Plantilla HTML/CSS/JS del visor IIVM. |
+| `pruebas/test_indices.py` | Comprobaciones reproducibles de índices y filtros por trimestre. |
 
-Integra técnicas de análisis geoespacial, indexación hexagonal H3, ponderación de infraestructura vial y visualización interactiva para identificar patrones de concentración de eventos, evaluar su distribución temporal y generar indicadores de priorización territorial.
+## Cómo ejecutar en Windows / VS Code
 
-La herramienta también permite incorporar información de anomalías de precipitación procedente de estaciones meteorológicas, complementando el análisis de los eventos con información climática.
+1. Descomprime el ZIP manteniendo las subcarpetas.
+2. Abre **la carpeta completa** en VS Code, no un archivo aislado.
+3. En la terminal, sitúate en el directorio que contiene `main.py`.
+4. Crea un entorno virtual (opcional, recomendado):
 
-Waterloggin busca proporcionar una metodología reproducible y adaptable a diferentes ciudades, como apoyo a la gestión del drenaje urbano, la planificación territorial y la toma de decisiones.
+   ```powershell
+   py -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
 
-## ⚙️ Principales funcionalidades
+5. Edita **solo** `configuracion.py` para indicar la GDB, capa,
+   carpeta de salida, CSV de estaciones y columnas.
+6. Ejecuta: `python main.py`.
+7. Para comprobar índices en datos sintéticos: `python -m unittest discover -s pruebas -v`.
 
-- **Análisis espacial:** identificación de concentraciones de eventos mediante índices hexagonales H3.
-- **Priorización territorial:** construcción de indicadores ponderados según la frecuencia de eventos y la jerarquía vial.
-- **Análisis temporal:** evaluación de la distribución mensual y trimestral de los encharcamientos.
-- **Seguimiento climático:** integración de anomalías de precipitación por estación meteorológica.
-- **Visualización interactiva:** generación de mapas y dashboards HTML mediante Folium y Plotly.
-- **Reproducibilidad:** estructura metodológica orientada a facilitar su aplicación en diferentes contextos urbanos.
+> Mantén `plantillas/visor_iivm.html` junto al proyecto. El visor final generado
+> sí contiene embebidos los polígonos y datos H3, pero carga Leaflet/teselas por Internet.
 
-## 🛠️ Tecnologías utilizadas
+## Productos generados
 
-- Python
-- GeoPandas
-- Pandas y NumPy
-- H3 — Uber Hexagonal Hierarchical Spatial Index
-- Folium y Leaflet
-- Plotly
-- Shapely
+En `OUTPUT_DIR` se crean (versión `V9_MODULAR`, para no sobreescribir V9):
 
-## 🌎 Aplicabilidad
+- `hexagonos_priorizacion_V9_MODULAR.gpkg`: cuatro resoluciones totales y cuatro trimestres.
+- `hexagonos_importancia_vial_media_V9_MODULAR.gpkg`: cuatro resoluciones con IIVM.
+- `mapa_priorizacion_vial_Seasonal_V9_MODULAR.html`.
+- `visor_importancia_vial_media_V9_MODULAR.html`.
+- `dashboard_priorizacion_V9_MODULAR.html`.
 
-Waterloggin ha sido desarrollado con un enfoque flexible y reproducible, orientado a su aplicación en diferentes contextos urbanos. Su estructura permite integrar información georreferenciada de eventos de encharcamiento y adaptar los parámetros de análisis según las características y necesidades de cada área de estudio. El proyecto se encuentra en constante evolución para fortalecer su aplicabilidad y facilitar su implementación en distintas ciudades.
+## Metodología intacta
 
-## 📊 Estado del proyecto
+El índice de prioridad se calcula como suma de eventos por peso vial.
+El IIVM es `PRIORIDAD / TOTAL_EVENTOS`, de 1 a 10 con los pesos de la configuración.
+`PRIORIDAD_NORM` utiliza `100 * log1p(PRIORIDAD) / max(log1p(PRIORIDAD))`
+para cada capa. El desplegable del visor filtra la visualización de celdas
+con pocos eventos; no cambia los índices ni el GPKG.
 
-**Versión inicial en desarrollo.**
+## Verificaciones y límites
 
-El proyecto cuenta con funcionalidades de procesamiento espacial, análisis temporal y generación de mapas y dashboards interactivos. Se encuentra abierto a mejoras, validaciones metodológicas y contribuciones de la comunidad.
-
-Consulta el Dashboard inicial.
-
-https://frubianos.github.io/Waterloggin/dashboard_priorizacion_V1.html
-
-
-## 👨‍💻 Autor
-
-**Fabio Rubiano Sánchez**
-
-Ingeniero Civil | Magíster en Recursos Hidráulicos y Medio Ambiente | Especialista en Análisis Espacial | Doctorando en Geografía
-
-frubianos@unal.edu.co
-
-Grupo de Investigación Tiempo Clima y Sociedad 
-
-http://www.hermes.unal.edu.co/pages/Consultas/Grupo.xhtml?idGrupo=894&opcion=1
-
-Universidad Nacional de Colombia
-
-## 📄 Licencia
-
-Este proyecto se distribuye bajo la licencia **GNU General Public License v3.0 (GPL-3.0)**.
-
-Se invita a investigador@s, profesionales y desarrollador@s a contribuir a su evolución, proponer mejoras metodológicas y reportar posibles errores.
-
-**Waterloggin — Spatial analysis for better urban water management.**
+- Las funciones de cálculo y exportación fueron trasladadas desde V9 conservando su lógica.
+- La separación del HTML no implica un rediseño del visor ni una corrección adicional de bugs visuales.
+- Las ponderaciones son un criterio técnico de relevancia vial, no una validación de daño o amenaza física.
+- Validar los productos con tu GDB real, especialmente conteos, índices y simbología.
+- El código sigue dejando juntos el mapa y las exportaciones dentro de `mapa_prioridad.py`:
+  esa separación sería una siguiente refactorización, después de comparar los resultados V9/V9_MODULAR.
