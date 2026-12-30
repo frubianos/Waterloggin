@@ -1,12 +1,5 @@
 # Waterlogging H3 — versión V9 modular
 
-## ¿Qué cambia?
-
-Esta carpeta es una **refactorización estructural** de `F.Waterlogging20261222_V9.py`.
-Conserva las funciones, comentarios internos, ocho ponderaciones de `FCLAS2`,
-los índices, las resoluciones H3 y los productos cartográficos; separa
-las responsabilidades en archivos más fáciles de revisar.
-
 ## Archivos
 
 | Archivo | Responsabilidad |
@@ -43,7 +36,7 @@ las responsabilidades en archivos más fáciles de revisar.
 > Mantén `plantillas/visor_iivm.html` junto al proyecto. El visor final generado
 > sí contiene embebidos los polígonos y datos H3, pero carga Leaflet/teselas por Internet.
 
-## Productos generados
+## Productos
 
 En `OUTPUT_DIR` se crean (versión `V9_MODULAR`, para no sobreescribir V9):
 
@@ -53,7 +46,7 @@ En `OUTPUT_DIR` se crean (versión `V9_MODULAR`, para no sobreescribir V9):
 - `visor_importancia_vial_media_V9_MODULAR.html`.
 - `dashboard_priorizacion_V9_MODULAR.html`.
 
-## Metodología intacta
+## Metodología 
 
 El índice de prioridad se calcula como suma de eventos por peso vial.
 El IIVM es `PRIORIDAD / TOTAL_EVENTOS`, de 1 a 10 con los pesos de la configuración.
@@ -61,11 +54,4 @@ El IIVM es `PRIORIDAD / TOTAL_EVENTOS`, de 1 a 10 con los pesos de la configurac
 para cada capa. El desplegable del visor filtra la visualización de celdas
 con pocos eventos; no cambia los índices ni el GPKG.
 
-## Verificaciones y límites
 
-- Las funciones de cálculo y exportación fueron trasladadas desde V9 conservando su lógica.
-- La separación del HTML no implica un rediseño del visor ni una corrección adicional de bugs visuales.
-- Las ponderaciones son un criterio técnico de relevancia vial, no una validación de daño o amenaza física.
-- Validar los productos con tu GDB real, especialmente conteos, índices y simbología.
-- El código sigue dejando juntos el mapa y las exportaciones dentro de `mapa_prioridad.py`:
-  esa separación sería una siguiente refactorización, después de comparar los resultados V9/V9_MODULAR.
