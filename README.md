@@ -55,3 +55,11 @@ para cada capa. El desplegable del visor filtra la visualización de celdas
 con pocos eventos; no cambia los índices ni el GPKG.
 
 
+
+##Consulta
+
+https://frubianos.github.io/Waterloggin/3.%20Mapa_importanciaVial.html
+
+https://frubianos.github.io/Waterloggin/1.%20DashBoard_.html
+
+
